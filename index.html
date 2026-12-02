@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8">
+  <title>KutaiVoice AI — Studio Text-to-Speech Nusantara</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta http-equiv="Permissions-Policy" content="interest-cohort=()">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="KutaiVoice AI — Studio Text-to-Speech AI Nusantara & Multibahasa. Ubah teks menjadi suara natural berbagai logat daerah (Kutai, Banjar, Dayak, Minang, Sunda, Jawa, Bali, sampai Inggris) memakai Google Gemini TTS. Gratis, privat, berjalan 100% di browser.">
+  <meta name="keywords" content="KutaiVoice AI, Text to Speech, TTS, AI Suara, Google Gemini TTS, Suara AI Indonesia, Logat Daerah Nusantara, Bahasa Kutai, Banjar, Dayak, Minang, Sunda, Jawa, Betawi, Madura, Bali, Tenggarong, Kutai Kartanegara, Kaltim, Web Speech API, Audio AI, Nusantara, Multibahasa">
+  <meta name="author" content="KutaiVoice AI">
+  <meta name="robots" content="all,index,follow">
+  <meta http-equiv="Content-Language" content="id-ID">
+  <meta name="Distribution" content="Global">
+  <meta name="Rating" content="General">
+  <meta name="theme-color" content="#1e3a8a">
+
+  <!-- FAVICON -->
+  <link href="favicon.ico" rel="shortcut icon" type="image/x-icon">
+  <link href="favicon.svg" rel="icon" type="image/svg+xml">
+
+  <!-- Open Graph (Facebook, LinkedIn) -->
+  <meta property="og:title" content="KutaiVoice AI — Studio Text-to-Speech Nusantara">
+  <meta property="og:description" content="Ubah teks menjadi suara AI natural berbagai logat Nusantara & multibahasa dengan Google Gemini TTS. Gratis dan privat, berjalan langsung di browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kutaivoice-ai.example.com/">
+  <meta property="og:image" content="og-image.png">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="KutaiVoice AI">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KutaiVoice AI — Studio Text-to-Speech Nusantara">
+  <meta name="twitter:description" content="Suara AI natural berbagai logat Nusantara & multibahasa dengan Google Gemini TTS.">
+  <meta name="twitter:image" content="og-image.png">
+
+  <!-- Geo Tag (penting untuk lokal SEO) -->
+  <meta name="geo.region" content="ID-KI">
+  <meta name="geo.placename" content="Tenggarong, Kutai Kartanegara">
+  <meta name="geo.position" content="-0.4167;117.0833">
+  <meta name="ICBM" content="-0.4167, 117.0833">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              blue: '#1e3a8a',
+              gold: '#fbbf24',
+              amber: '#d97706',
+              darkBg: '#1f2937',
+              darkCard: '#374151',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <!-- Stylesheet kustom aplikasi -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-gray-100 text-gray-800 dark:bg-[#1f2937] dark:text-gray-100 min-h-screen transition-all duration-200 selection:bg-amber-300 selection:text-blue-950">
+
+<body class="bg-gray-100 text-gray-800 dark:bg-[#1f2937] dark:text-gray-100 min-h-screen transition-all duration-200 selection:bg-amber-300 selection:text-blue-950">
+
+  <!-- LOADING OVERLAY -->
+  <div id="loadingOverlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-md p-4 transition-all">
+    <div class="bg-white dark:bg-[#374151] border border-amber-400/40 rounded-2xl shadow-2xl px-8 py-7 max-w-sm w-full text-center">
+      <div class="dot-pulse mb-4 justify-center">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <p id="loadingText" class="text-lg font-bold text-[#1e3a8a] dark:text-amber-300 tracking-tight">
+        Sabar, AI lagi mikir...
+      </p>
+      <p id="loadingSubText" class="text-xs text-gray-500 dark:text-gray-300 mt-1.5">
+        Merangkai intonasi & logat Nusantara secara natural
+      </p>
+    </div>
+  </div>
+
+  <!-- NAVBAR / HEADER -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-[#1f2937]/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 shadow-sm transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo & Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#1e3a8a] via-blue-700 to-[#fbbf24] flex items-center justify-center text-white shadow-md shrink-0">
+          <i class="fa-solid fa-microphone-lines text-lg"></i>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-[#1e3a8a] to-[#d97706] dark:from-amber-300 dark:to-amber-500 bg-clip-text text-transparent">
+            KutaiVoice AI
+          </h1>
+          <p id="navSubtitle" class="text-[11px] font-medium text-gray-500 dark:text-gray-400 hidden sm:block">
+            Studio Suara AI Nusantara &amp; Multibahasa
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Language & Theme -->
+      <div class="flex items-center gap-2">
+        <button
+          id="langToggleBtn"
+          type="button"
+          class="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-[#374151] dark:hover:bg-gray-600 text-xs font-bold text-[#1e3a8a] dark:text-amber-300 border border-gray-200 dark:border-gray-600 transition-all flex items-center gap-1.5 shadow-sm"
+          title="Ganti Bahasa Antarmuka"
+        >
+          <i class="fa-solid fa-globe"></i>
+          <span id="langLabel">ID</span>
+        </button>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="min-h-[44px] w-11 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-[#374151] dark:hover:bg-gray-600 text-amber-600 dark:text-amber-300 border border-gray-200 dark:border-gray-600 transition-all flex items-center justify-center shadow-sm"
+          title="Ganti Tema Terang / Gelap"
+        >
+          <i id="themeIcon" class="fa-solid fa-moon text-base"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT (pb-28 md:pb-8 agar tidak tertutup sticky bar di mobile, TANPA FOOTER) -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 md:pb-8">
+    <!-- Global Error Banner (Model Unsupported / API Error) -->
+    <div id="globalAlertBanner" class="hidden mb-5 rounded-2xl bg-red-50 dark:bg-red-950/70 border border-red-300 dark:border-red-700 p-4 shadow-md transition-all">
+      <div class="flex items-start gap-3">
+        <i class="fa-solid fa-triangle-exclamation text-red-600 dark:text-red-400 text-lg mt-0.5 shrink-0"></i>
+        <div class="flex-1 text-sm text-red-800 dark:text-red-200 font-medium" id="globalAlertText"></div>
+        <button type="button" id="closeAlertBtn" class="text-red-500 hover:text-red-700 dark:text-red-300 p-1">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2-COLUMN RESPONSIVE GRID -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- ================= KOLOM KIRI (5 KOLOM) ================= -->
+      <section class="lg:col-span-5 space-y-5 min-w-0">
+
+        <!-- 1. PANEL KONFIGURASI API KEY (COLLAPSIBLE) -->
+        <div class="bg-white dark:bg-[#374151] rounded-2xl shadow-lg border border-gray-200/80 dark:border-gray-600/80 overflow-hidden transition-all">
+          <button
+            type="button"
+            id="apiCollapseHeader"
+            class="w-full min-h-[52px] px-5 py-3.5 flex items-center justify-between text-left hover:bg-gray-50 dark:hover:bg-gray-600/40 transition-all"
+          >
+            <div class="flex items-center gap-2.5">
+              <span id="apiStatusDot" class="w-3 h-3 rounded-full bg-amber-500 shrink-0"></span>
+              <span id="apiHeaderTitle" class="text-sm font-bold text-gray-800 dark:text-gray-100">
+                Konfigurasi Gemini API Key
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="apiStatusBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">
+                Belum Terhubung
+              </span>
+              <i id="apiChevronIcon" class="fa-solid fa-chevron-up text-xs text-gray-500 dark:text-gray-300 transition-transform duration-200"></i>
+            </div>
+          </button>
+
+          <div id="apiPanelBody" class="px-5 pb-5 pt-1 border-t border-gray-100 dark:border-gray-600/60 space-y-3">
+            <p id="apiHelperDesc" class="text-xs text-gray-500 dark:text-gray-300 leading-relaxed">
+              Masukkan Google Gemini API Key Anda. Kunci divalidasi langsung (0 kredit) dan disimpan aman di browser lokal Anda.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <div class="relative flex-1">
+                <input
+                  type="password"
+                  id="apiKeyInput"
+                  placeholder="Tempel Gemini API Key di sini..."
+                  autocomplete="off"
+                  class="w-full min-h-[44px] pl-3.5 pr-11 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#fbbf24] transition-all"
+                />
+                <button
+                  type="button"
+                  id="toggleApiVisibilityBtn"
+                  class="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 flex items-center justify-center"
+                  title="Tampilkan / Sembunyikan API Key"
+                >
+                  <i id="eyeIcon" class="fa-solid fa-eye text-sm"></i>
+                </button>
+              </div>
+              <button
+                type="button"
+                id="saveApiKeyBtn"
+                class="min-h-[44px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#1e3a8a] to-[#d97706] hover:from-blue-900 hover:to-amber-600 text-white font-semibold text-sm shadow-md transition-all shrink-0"
+              >
+                Simpan
+              </button>
+            </div>
+            <!-- Pesan Peringatan Merah Kecil Tepat Di Bawah Input -->
+            <p id="apiErrorMsg" class="hidden text-xs font-medium text-red-600 dark:text-red-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              <span id="apiErrorText"></span>
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. KARTU PELACAK KUOTA HARIAN & AUTO-DETECT TIER (Tersembunyi jika belum ada API Key) -->
+        <div id="quotaCard" class="hidden bg-white dark:bg-[#374151] rounded-2xl shadow-lg border border-amber-400/50 dark:border-amber-500/40 p-5 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-gauge-high text-[#d97706] dark:text-[#fbbf24]"></i>
+              <h2 id="quotaCardTitle" class="text-sm font-bold text-gray-800 dark:text-gray-100">
+                Status Kuota Harian
+              </h2>
+            </div>
+            <a
+              href="https://aistudio.google.com/app/rate-limit"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-semibold text-[#1e3a8a] dark:text-amber-300 hover:underline inline-flex items-center gap-1 py-1"
+            >
+              <span id="checkLimitLabel">Cek Limit AI Studio</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+          </div>
+
+          <!-- Tampilan Mode FREE TIER -->
+          <div id="freeTierBox" class="space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="px-2.5 py-0.5 rounded-full font-bold bg-blue-100 text-[#1e3a8a] dark:bg-blue-900/60 dark:text-blue-200">
+                FREE TIER
+              </span>
+              <span id="totalQuotaText" class="font-bold text-gray-800 dark:text-gray-100">
+                Sisa Kuota Hari Ini: 40 / 40 Kredit
+              </span>
+            </div>
+
+            <!-- Progress Bar Emas -->
+            <div class="w-full h-2.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+              <div id="quotaProgressBar" class="h-full bg-gradient-to-r from-[#d97706] to-[#fbbf24] rounded-full transition-all duration-300" style="width: 100%"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600 dark:text-gray-300 pt-0.5">
+              <span id="activeModelQuotaText" class="font-semibold text-[#1e3a8a] dark:text-amber-300">
+                Model Aktif: 10 / 10 tersisa
+              </span>
+              <span class="inline-flex items-center gap-1 text-[11px] text-gray-500 dark:text-gray-400">
+                <i class="fa-regular fa-clock"></i>
+                <span id="resetCountdownLabel">Reset:</span>
+                <strong id="quotaResetTimer" class="font-mono text-gray-700 dark:text-gray-200">--:--:--</strong>
+              </span>
+            </div>
+          </div>
+
+          <!-- Tampilan Mode PAID TIER AKTIF (Otomatis jika >10 gen sukses tanpa 429) -->
+          <div id="paidTierBox" class="hidden">
+            <div class="rounded-xl bg-gradient-to-r from-[#1e3a8a] via-blue-900 to-[#d97706] p-3.5 text-white shadow-md flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-[#fbbf24]">
+                  <i class="fa-solid fa-crown"></i>
+                </div>
+                <div>
+                  <p class="text-xs sm:text-sm font-extrabold tracking-wide text-[#fbbf24]">
+                    PAID TIER AKTIF • Kuota Tinggi
+                  </p>
+                  <p id="paidTierSub" class="text-[11px] text-blue-100">
+                    Terdeteksi otomatis • Batas tinggi &amp; Preview Suara AI aktif
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. PENGATURAN SUARA (MODEL, GENDER, KARAKTER, LOGAT, EMOSI) -->
+        <div class="bg-white dark:bg-[#374151] rounded-2xl shadow-lg border border-gray-200/80 dark:border-gray-600/80 p-5 space-y-5 transition-all">
+
+          <!-- Dropdown Model Mesin AI -->
+          <div>
+            <label for="modelSelect" id="labelModel" class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-2">
+              <i class="fa-solid fa-microchip text-[#d97706] dark:text-[#fbbf24] mr-1"></i>
+              Model Mesin AI
+            </label>
+            <select
+              id="modelSelect"
+              class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-sm font-medium text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#fbbf24] transition-all"
+            >
+              <option value="gemini-3.8-flash-tts" selected>Gemini 3.8 Flash TTS (Paling Ekspresif)</option>
+              <option value="gemini-3.8-flash-lite-tts">Gemini 3.8 Flash Lite TTS (Cepat &amp; Ringan)</option>
+              <option value="gemini-3.1-flash-tts">Gemini 3.1 Flash TTS (Stabil)</option>
+              <option value="gemini-2.5-flash-preview-tts">Gemini 2.5 Flash TTS (Standar)</option>
+            </select>
+          </div>
+
+          <!-- Gender Selection (2 Kartu Radio) -->
+          <div>
+            <span id="labelGender" class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-2">
+              <i class="fa-solid fa-venus-mars text-[#d97706] dark:text-[#fbbf24] mr-1"></i>
+              Gender Suara
+            </span>
+            <div class="grid grid-cols-2 gap-3">
+              <!-- Pria -->
+              <label id="genderCardMale" class="cursor-pointer min-h-[48px] rounded-xl border-2 border-[#fbbf24] bg-amber-50/70 dark:bg-amber-900/25 px-4 py-3 flex items-center justify-center gap-2.5 font-bold text-sm text-[#1e3a8a] dark:text-amber-300 shadow-sm transition-all">
+                <input type="radio" name="voiceGender" value="male" class="hidden" checked />
+                <i class="fa-solid fa-mars text-base"></i>
+                <span id="genderMaleText">Pria</span>
+              </label>
+
+              <!-- Wanita -->
+              <label id="genderCardFemale" class="cursor-pointer min-h-[48px] rounded-xl border-2 border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 px-4 py-3 flex items-center justify-center gap-2.5 font-semibold text-sm text-gray-600 dark:text-gray-300 hover:border-amber-300 transition-all">
+                <input type="radio" name="voiceGender" value="female" class="hidden" />
+                <i class="fa-solid fa-venus text-base"></i>
+                <span id="genderFemaleText">Wanita</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Tipe Karakter Suara -->
+          <div>
+            <label for="characterSelect" id="labelCharacter" class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-2">
+              <i class="fa-solid fa-user-astronaut text-[#d97706] dark:text-[#fbbf24] mr-1"></i>
+              Tipe Karakter Suara
+            </label>
+            <select
+              id="characterSelect"
+              class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-sm font-medium text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#fbbf24] transition-all"
+            >
+              <!-- Populated dynamically via JS -->
+            </select>
+          </div>
+
+          <!-- Bahasa & Logat (17 Dialek Nusantara + Indonesia + English) -->
+          <div>
+            <label for="dialectSelect" id="labelDialect" class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-2">
+              <i class="fa-solid fa-map-location-dot text-[#d97706] dark:text-[#fbbf24] mr-1"></i>
+              Bahasa &amp; Logat Daerah
+            </label>
+            <select
+              id="dialectSelect"
+              class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-sm font-medium text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#fbbf24] transition-all"
+            >
+              <optgroup label="Bahasa Indonesia &amp; Daerah">
+                <option value="Indonesia Standar">Indonesia Standar</option>
+                <option value="Gaul (Jaksel)">Gaul (Jaksel)</option>
+                <option value="Bahasa Kutai (Tenggarong/Kaltim)" selected>Bahasa Kutai (Tenggarong/Kaltim)</option>
+                <option value="Bahasa Banjar (Kalsel)">Bahasa Banjar (Kalsel)</option>
+                <option value="Logat Samarinda / Balikpapan (Kaltim)">Logat Samarinda / Balikpapan (Kaltim)</option>
+                <option value="Bahasa Dayak Ngaju (Kalteng/Kalimantan)">Bahasa Dayak Ngaju (Kalteng/Kalimantan)</option>
+                <option value="Melayu Pontianak (Kalbar)">Melayu Pontianak (Kalbar)</option>
+                <option value="Logat Medan (Sumut)">Logat Medan (Sumut)</option>
+                <option value="Bahasa Minang (Padang)">Bahasa Minang (Padang)</option>
+                <option value="Logat Betawi (Jakarta)">Logat Betawi (Jakarta)</option>
+                <option value="Bahasa Sunda (Jabar)">Bahasa Sunda (Jabar)</option>
+                <option value="Jawa Halus (Krama/Mataraman)">Jawa Halus (Krama/Mataraman)</option>
+                <option value="Jawa Suroboyo (Jatim)">Jawa Suroboyo (Jatim)</option>
+                <option value="Jawa Ngapak (Banyumasan)">Jawa Ngapak (Banyumasan)</option>
+                <option value="Bahasa Madura">Bahasa Madura</option>
+                <option value="Logat Bali">Logat Bali</option>
+                <option value="Logat Makassar / Bugis (Sulsel)">Logat Makassar / Bugis (Sulsel)</option>
+                <option value="Logat Ambon (Maluku)">Logat Ambon (Maluku)</option>
+                <option value="Logat Papua">Logat Papua</option>
+              </optgroup>
+              <optgroup label="Bahasa Inggris">
+                <option value="English (US)">English (US)</option>
+                <option value="English (UK)">English (UK)</option>
+                <option value="English (AU)">English (AU)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <!-- Nuansa Emosi -->
+          <div>
+            <label for="emotionSelect" id="labelEmotion" class="block text-xs font-bold uppercase tracking-wider text-gray-600 dark:text-gray-300 mb-2">
+              <i class="fa-solid fa-masks-theater text-[#d97706] dark:text-[#fbbf24] mr-1"></i>
+              Nuansa Emosi
+            </label>
+            <select
+              id="emotionSelect"
+              class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-sm font-medium text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#fbbf24] transition-all"
+            >
+              <option value="Natural">Natural</option>
+              <option value="Ceria" selected>Ceria</option>
+              <option value="Sedih">Sedih</option>
+              <option value="Marah">Marah</option>
+              <option value="Seram">Seram</option>
+              <option value="Puitis">Puitis</option>
+              <option value="Berwibawa">Berwibawa</option>
+            </select>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================= KOLOM KANAN (7 KOLOM) ================= -->
+      <section class="lg:col-span-7 space-y-5 min-w-0 overflow-hidden">
+
+        <!-- CARD EDITOR UTAMA -->
+        <div class="bg-white dark:bg-[#374151] rounded-2xl shadow-lg border border-gray-200/80 dark:border-gray-600/80 p-5 space-y-4 min-w-0 overflow-hidden transition-all">
+
+          <!-- 1. TOOLBAR CONTOH (PRESETS) — SCROLLABLE DESKTOP & MOBILE -->
+          <div class="space-y-2 min-w-0">
+            <div class="flex items-center justify-between">
+              <span id="presetToolbarLabel" class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-300 flex items-center gap-1.5">
+                <i class="fa-solid fa-compass text-[#d97706] dark:text-[#fbbf24]"></i>
+                Contoh Naskah Nusantara &amp; Dunia
+              </span>
+              <span id="presetHintLabel" class="text-[11px] text-gray-400 dark:text-gray-400 hidden sm:inline">
+                Klik nama untuk muat teks • Klik 🔊 untuk dengar sampel
+              </span>
+            </div>
+
+            <div class="flex items-center gap-1.5 min-w-0">
+              <!-- Tombol Panah Kiri Desktop -->
+              <button
+                type="button"
+                id="presetScrollLeftBtn"
+                class="min-h-[44px] w-9 rounded-xl bg-gray-100 hover:bg-amber-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-600 flex items-center justify-center shrink-0 transition-all"
+                title="Geser Preset ke Kiri"
+              >
+                <i class="fa-solid fa-chevron-left text-xs"></i>
+              </button>
+
+              <!-- Kontainer Scroll Horizontal -->
+              <div
+                id="presetContainer"
+                class="preset-scroll flex flex-nowrap items-center gap-2 overflow-x-auto pb-2 w-full scroll-smooth select-none"
+              >
+                <!-- Preset buttons rendered via JS -->
+              </div>
+
+              <!-- Tombol Panah Kanan Desktop -->
+              <button
+                type="button"
+                id="presetScrollRightBtn"
+                class="min-h-[44px] w-9 rounded-xl bg-gray-100 hover:bg-amber-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-600 flex items-center justify-center shrink-0 transition-all"
+                title="Geser Preset ke Kanan"
+              >
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. TEXTAREA UTAMA -->
+          <div class="relative rounded-2xl bg-gray-50 dark:bg-gray-800/90 p-3.5 transition-all focus-within:ring-2 focus-within:ring-[#fbbf24]">
+            <div class="flex items-center justify-between mb-2">
+              <span id="scriptEditorLabel" class="text-xs font-semibold text-gray-500 dark:text-gray-400">
+                Naskah Suara (Teks)
+              </span>
+              <button
+                type="button"
+                id="clearTextBtn"
+                class="min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold text-gray-500 hover:text-red-600 dark:text-gray-400 dark:hover:text-red-400 hover:bg-gray-200/70 dark:hover:bg-gray-700 transition-all inline-flex items-center gap-1.5"
+              >
+                <i class="fa-solid fa-eraser"></i>
+                <span id="clearTextLabel">Bersihkan Teks</span>
+              </button>
+            </div>
+
+            <textarea
+              id="scriptTextarea"
+              rows="6"
+              placeholder="Ketik atau tempel naskah yang ingin diubah menjadi suara di sini..."
+              class="w-full bg-transparent border-0 focus:outline-none focus:ring-0 text-sm sm:text-base text-gray-900 dark:text-gray-100 leading-relaxed resize-y"
+            >Halo busu dengsanak seberataan, apa habar etam hari ini? Jangan lupa singgah ke Tenggarong, makan nasi bekepor sambil menikmati angin Sungai Mahakam.</textarea>
+
+            <!-- Footer Textarea: Character Counter & Safe Limit Indicator -->
+            <div class="mt-2 pt-2 border-t border-gray-200/80 dark:border-gray-700 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div id="charLimitIndicator" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 font-medium transition-all">
+                <i class="fa-solid fa-circle-check"></i>
+                <span id="charLimitText">Aman untuk Free Tier (≤ 2.500 karakter)</span>
+              </div>
+              <span class="font-mono font-semibold text-gray-600 dark:text-gray-300">
+                <span id="charCount">0</span> <span id="charUnitLabel">karakter</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- 3. TOMBOL AKSI (DUAL-MODE PREVIEW ADAPTIF + GENERATE UTAMA - STICKY DI MOBILE) -->
+          <div class="fixed bottom-0 left-0 right-0 z-30 p-3 bg-white/90 dark:bg-[#1f2937]/95 backdrop-blur-md border-t border-gray-200 dark:border-gray-700 md:static md:p-0 md:bg-transparent md:dark:bg-transparent md:border-0 md:backdrop-blur-none">
+            <div class="max-w-7xl mx-auto flex items-center gap-2.5">
+              <!-- Tombol Sekunder (38% width) -->
+              <button
+                type="button"
+                id="previewActionBtn"
+                class="w-[38%] min-h-[48px] px-3 py-3 rounded-xl border-2 border-[#fbbf24] bg-amber-50/70 hover:bg-amber-100 dark:bg-gray-800 dark:hover:bg-gray-700 text-[#1e3a8a] dark:text-[#fbbf24] font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-2"
+              >
+                <i id="previewBtnIcon" class="fa-solid fa-volume-high"></i>
+                <span id="previewBtnText" class="truncate">Tes Baca (Gratis)</span>
+              </button>
+
+              <!-- Tombol Utama (62% width) -->
+              <button
+                type="button"
+                id="generateBtn"
+                class="w-[62%] min-h-[48px] px-4 py-3 rounded-xl bg-gradient-to-r from-[#1e3a8a] via-blue-800 to-[#d97706] hover:from-blue-900 hover:to-amber-600 disabled:opacity-60 disabled:cursor-not-allowed text-white font-extrabold text-sm sm:text-base shadow-lg transition-all flex items-center justify-center gap-2"
+              >
+                <i class="fa-solid fa-wand-magic-sparkles text-[#fbbf24]"></i>
+                <span id="generateBtnText">Generate Suara</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. AREA HASIL (RESULT CONTAINER — DINAMIS & SINKRON DENGAN RIWAYAT) -->
+        <div id="resultContainer" class="hidden bg-white dark:bg-[#374151] rounded-2xl shadow-lg border border-amber-400/60 dark:border-amber-500/50 p-5 transition-all">
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <!-- Ikon Nada Musik dengan Glow -->
+            <div class="relative shrink-0">
+              <div class="absolute inset-0 rounded-2xl bg-gradient-to-tr from-[#1e3a8a] to-[#fbbf24] blur-md opacity-60"></div>
+              <div class="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-[#1e3a8a] to-[#d97706] flex items-center justify-center text-[#fbbf24] shadow-md">
+                <i class="fa-solid fa-music text-2xl"></i>
+              </div>
+            </div>
+
+            <!-- Info Status & Metadata -->
+            <div class="flex-1 text-center sm:text-left min-w-0 w-full">
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+                <span id="resultStatusTitle" class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <span>Audio Siap Diputar</span>
+                </span>
+                <span id="previewModeBadge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-400 text-blue-950 uppercase tracking-wide">
+                  MODE PREVIEW
+                </span>
+              </div>
+              <p id="resultMetaInfo" class="text-xs text-gray-600 dark:text-gray-300 truncate">
+                Karakter: Charon • Model: Gemini 3.8 Flash TTS • Logat: Bahasa Kutai
+              </p>
+            </div>
+          </div>
+
+          <!-- HTML5 Audio Player -->
+          <div class="mt-4">
+            <audio id="mainAudioPlayer" controls preload="metadata"></audio>
+          </div>
+
+          <!-- Tombol Download WAV -->
+          <div id="downloadActionWrapper" class="mt-4 flex justify-end">
+            <a
+              id="downloadWavBtn"
+              href="#"
+              download="KutaiVoiceAI.wav"
+              class="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-blue-900 text-white font-bold text-sm shadow-md transition-all inline-flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-download text-[#fbbf24]"></i>
+              <span id="downloadBtnText">Download Audio (.WAV)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 6. PANEL RIWAYAT AUDIO TAHAN REFRESH (INDEXEDDB, TERBARU DI ATAS) -->
+        <div class="bg-white dark:bg-[#374151] rounded-2xl shadow-lg border border-gray-200/80 dark:border-gray-600/80 p-5 transition-all">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 id="historyHeaderTitle" class="text-sm font-extrabold text-gray-800 dark:text-gray-100 flex items-center gap-2">
+              <i class="fa-solid fa-clock-rotate-left text-[#d97706] dark:text-[#fbbf24]"></i>
+              <span>Riwayat Audio (0/15)</span>
+            </h3>
+            <button
+              type="button"
+              id="clearAllHistoryBtn"
+              class="hidden min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/50 transition-all inline-flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-trash-can"></i>
+              <span id="clearAllHistoryLabel">Hapus Semua</span>
+            </button>
+          </div>
+
+          <!-- Empty State -->
+          <div id="historyEmptyState" class="py-8 text-center text-xs text-gray-400 dark:text-gray-400 border border-dashed border-gray-200 dark:border-gray-600 rounded-xl">
+            <i class="fa-regular fa-folder-open text-2xl mb-2 block opacity-60"></i>
+            <span id="historyEmptyText">Belum ada riwayat audio tersimpan. Hasil suara Anda akan otomatis muncul di sini.</span>
+          </div>
+
+          <!-- List Riwayat (max-h-72 overflow-y-auto, terbaru paling atas) -->
+          <div id="historyListContainer" class="hidden history-scroll max-h-72 overflow-y-auto space-y-2.5 pr-1">
+            <!-- History items rendered via JS -->
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Script aplikasi: urutan muat WAJIB storage -> gemini -> app
+       (classic scripts berbagi global lexical scope; storage.js mendefinisikan
+       konstanta & helper yang dipakai gemini.js & app.js saat runtime). -->
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/gemini.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

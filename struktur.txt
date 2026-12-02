@@ -1,0 +1,59 @@
+STRUKTUR REPOSITORI KUTAIVOICE AI
+==================================
+
+kutaivoice-ai/
+|-- index.html              halaman utama aplikasi
+|-- favicon.ico             favicon (format ICO, multi-size 16/32/48/64)
+|-- favicon.svg             favicon vektor (modern browsers)
+|-- og-image.png            gambar Open Graph & Twitter Card (1200x630)
+|-- assets/
+|   |-- css/
+|   |   `-- style.css       stylesheet aplikasi
+|   `-- js/
+|       |-- storage.js      fungsi penyimpanan lokal browser (layer 1)
+|       |-- gemini.js       integrasi Gemini API (layer 2)
+|       `-- app.js          logika antarmuka dan aplikasi (layer 3)
+|-- samples/
+|   |-- kutai.wav           audio WAV sampel (placeholder nada)
+|   |-- banjar.wav
+|   |-- samarinda.wav
+|   |-- dayak.wav
+|   |-- pontianak.wav
+|   |-- medan.wav
+|   |-- minang.wav
+|   |-- betawi.wav
+|   |-- sunda.wav
+|   |-- jawa_halus.wav
+|   |-- suroboyo.wav
+|   |-- ngapak.wav
+|   |-- madura.wav
+|   |-- bali.wav
+|   |-- makassar.wav
+|   |-- ambon.wav
+|   |-- papua.wav
+|   |-- puisi.wav
+|   |-- eng_us.wav
+|   `-- eng_uk.wav
+|-- docs/
+|   `-- screenshot.png      tangkapan layar aplikasi (dipakai di README)
+|-- CHANGELOG.md            catatan perubahan
+|-- LICENSE.txt             lisensi proyek (MIT)
+|-- README.md               dokumentasi dan panduan deploy
+`-- struktur.txt            daftar struktur direktori (berkas ini)
+
+KETERANGAN:
+- index.html      : halaman utama aplikasi.
+- style.css       : stylesheet aplikasi (custom; utility Tailwind dari CDN).
+- app.js          : logika antarmuka dan aplikasi (UI, preset, riwayat, tema).
+- gemini.js       : integrasi Gemini API (DSP PCM->WAV + callGeminiTTS).
+- storage.js      : fungsi penyimpanan lokal browser (localStorage + IndexedDB
+                    + manajemen kuota). WAJIB dimuat pertama.
+- samples/        : audio WAV sampel per preset (kode preset = nama file).
+- docs/           : aset dokumentasi (screenshot aplikasi untuk README).
+- CHANGELOG.md    : catatan perubahan versi.
+- LICENSE.txt     : lisensi proyek (MIT).
+- README.md       : dokumentasi dan panduan deploy.
+- struktur.txt    : daftar struktur direktori.
+
+URUTAN MUAT SCRIPT (lihat tag <script> di akhir index.html):
+    assets/js/storage.js  ->  assets/js/gemini.js  ->  assets/js/app.js
