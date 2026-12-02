@@ -84,9 +84,9 @@ Indonesia, panel konfigurasi API Key terbuka, toolbar preset Nusantara aktif):
 > aktual dapat sedikit berbeda tergantung model TTS yang tersedia di endpoint
 > Gemini pada saat Anda mengakses.
 
-**Demo online:** _(silakan diisi setelah deploy — mis.
-`https://prasspro.github.io/kutaivoice-ai/`)_. Untuk mencoba sekarang juga tanpa
-menunggu demo online, jalankan secara lokal mengikuti panduan di bagian
+**Demo online:** 
+[https://prasspro.github.io/kutaivoice-ai/](https://prasspro.github.io/kutaivoice-ai/) Untuk mencoba sekarang juga
+jalankan secara lokal mengikuti panduan di bagian
 [Cara Menggunakan](#cara-menggunakan) di bawah.
 
 ---
